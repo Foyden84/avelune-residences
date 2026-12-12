@@ -1,0 +1,70 @@
+@import "tailwindcss";
+
+@theme {
+  --color-limestone: #f2eee6;
+  --color-stone: #e6ddcc;
+  --color-sand: #cdbb9c;
+  --color-linen: #faf8f3;
+  --color-sea: #3f7f98;
+  --color-sea-deep: #2a5d72;
+  --color-navy: #17303d;
+  --color-navy-soft: #3b5260;
+
+  --font-serif: var(--font-cormorant), "Cormorant Garamond", Georgia, serif;
+  --font-sans: var(--font-manrope), system-ui, sans-serif;
+
+  --ease-calm: cubic-bezier(0.22, 0.61, 0.36, 1);
+}
+
+html {
+  background: var(--color-limestone);
+  color: var(--color-navy);
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  font-family: var(--font-sans);
+}
+
+/* Lenis */
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+.lenis.lenis-stopped {
+  overflow: hidden;
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-sea);
+  outline-offset: 3px;
+}
+
+/* Hero entrance: plain CSS so it runs before hydration */
+@keyframes rise-in {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+.rise-in {
+  animation: rise-in 1.4s var(--ease-calm) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-delay: 0ms !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
